@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情報モラル王決定戦</title>
+<style>
+:root{--bg1:#06101f;--bg2:#102a58;--gold:#ffd54f;--cyan:#43e6ff;--pink:#ff5d7a;--green:#45e68a;--ink:#14213d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Yu Gothic","Meiryo",system-ui,sans-serif;background:radial-gradient(circle at 10% 15%,rgba(67,230,255,.26),transparent 25%),radial-gradient(circle at 90% 85%,rgba(255,213,79,.24),transparent 28%),linear-gradient(135deg,var(--bg1),var(--bg2));color:#fff;overflow-x:hidden}.app{width:min(980px,96vw);margin:auto;padding:10px 0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}.brand{font-weight:1000;font-size:clamp(20px,3vw,34px);letter-spacing:.06em;text-shadow:0 4px 22px rgba(67,230,255,.35)}.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:999px;font-weight:900;white-space:nowrap}.screen{display:none;animation:fade .24s ease}.screen.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.hero,.card{background:rgba(255,255,255,.96);color:var(--ink);border-radius:22px;padding:clamp(14px,2.4vw,26px);box-shadow:0 14px 44px rgba(0,0,0,.30)}.hero{min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}h1{font-size:clamp(34px,6.5vw,64px);line-height:1.03;margin:0 0 8px;letter-spacing:.04em}h2{font-size:clamp(24px,4vw,42px);margin:0 0 12px}.sub{font-size:clamp(16px,2vw,22px);font-weight:900;color:#3b5274;margin-bottom:14px}.notice{max-width:780px;background:#f3f7ff;border:2px solid #dce8ff;border-radius:16px;padding:12px;text-align:left;font-weight:800;line-height:1.55;color:#344966}input,select{font-size:22px;font-weight:900;text-align:center;padding:14px 16px;border:2px solid #cdd9ee;border-radius:18px;background:#fff;color:#14213d} .selectArea{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:22px 0 14px}#classSelect{min-width:220px}#numberSelect{min-width:150px}button{font-family:inherit;border:0;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2.1vw,22px);font-weight:1000;cursor:pointer;transition:.15s transform,.15s filter}button:hover{transform:translateY(-2px);filter:brightness(1.04)}button:active{transform:translateY(1px)}.primary{background:linear-gradient(135deg,#ffe36d,#ffb300);color:#10213d;box-shadow:0 10px 26px rgba(255,179,0,.34)}.blue{background:linear-gradient(135deg,#2b78ff,#43e6ff);color:#fff}.red{background:linear-gradient(135deg,#ff5d7a,#ff9b54);color:#fff}.stats{display:grid;grid-template-columns:1fr 1.25fr .75fr 1fr .65fr .85fr 1fr;gap:7px;margin-bottom:7px}.stat{background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:7px;text-align:center;box-shadow:0 7px 18px rgba(0,0,0,.16)}.stat .l{font-size:11px;font-weight:900;color:#667489}.stat .v{font-size:clamp(18px,2.4vw,28px);font-weight:1000;line-height:1.08}#rank{color:#d97900;font-size:clamp(24px,3.4vw,36px)}#timer{color:#e33a55}.timerStat{border:2px solid #ffd3da}.meter{height:9px;background:#e6edfa;border-radius:999px;overflow:hidden;margin:7px 0 12px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:.35s}.qmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.tag{background:#243b67;color:#fff;border-radius:999px;padding:6px 10px;font-weight:900;font-size:14px}.question{font-size:clamp(20px,2.8vw,30px);line-height:1.28;font-weight:1000;margin:8px 0 12px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{background:#f5f7fb;border:2px solid #dce4f1;border-radius:16px;text-align:left;color:var(--ink);padding:12px 14px;font-size:clamp(16px,2vw,22px);font-weight:900;min-height:58px}.choice:hover{border-color:var(--cyan);box-shadow:0 10px 22px rgba(67,230,255,.18)}.choice.correct{background:#eafff3;border-color:var(--green)}.choice.wrong{background:#fff0f2;border-color:var(--pink)}.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:14px;background:#f0f5ff;border:2px solid #dbe7ff}.feedback.show{display:block}.fbtitle{font-size:clamp(18px,2.3vw,24px);font-weight:1000;margin-bottom:2px}.fbtext{font-size:clamp(14px,1.75vw,18px);font-weight:800;line-height:1.4;color:#35455f}.row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:8px}#next{min-width:180px;padding:14px 26px;font-size:clamp(18px,2.5vw,25px);position:relative;z-index:3}.overlay{display:none;position:fixed;inset:0;background:rgba(2,8,20,.72);z-index:20;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{width:min(680px,94vw);background:linear-gradient(135deg,#fff,#fff8d8);color:var(--ink);border:4px solid var(--gold);border-radius:24px;padding:22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.50);animation:pop .22s ease}@keyframes pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}.mtitle{font-size:clamp(26px,5vw,46px);font-weight:1000;margin-bottom:8px}.mtext{font-size:clamp(17px,2.3vw,24px);font-weight:900;line-height:1.35}.chests{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.chest{font-size:54px;padding:20px;background:#fff;border:3px solid #f2cf4b;border-radius:22px}.floating{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:10}.mini{background:rgba(10,28,56,.92);border:1px solid rgba(255,255,255,.25);border-radius:16px;color:#fff;padding:10px 12px;font-weight:900;max-width:320px;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:slide .25s}@keyframes slide{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}.dangerline{background:#fff1f3;border:2px solid #ffc6d0;color:#892235;border-radius:14px;padding:8px 10px;font-weight:1000;margin-bottom:7px;display:none;font-size:15px}.bossMode{border:4px solid #ff5d7a!important;box-shadow:0 0 0 4px rgba(255,93,122,.18),0 14px 44px rgba(0,0,0,.30)!important}.speedBadge{display:inline-block;background:#fff3c4;color:#7a4a00;border:2px solid #ffd54f;border-radius:999px;padding:5px 10px;font-weight:1000;margin-left:8px}.dangerline.show{display:block}.ending{font-size:clamp(70px,13vw,150px);font-weight:1000;letter-spacing:.12em}.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:760px;margin:20px 0}.rcard{background:#f6f8fd;border:2px solid #e2e9f7;border-radius:20px;padding:20px}.big{font-size:clamp(42px,7vw,76px);font-weight:1000}.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:50;animation:fall 1.7s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}.miniGameArea{display:none;margin-top:10px;background:#fff7dc;border:2px solid #f1cc55;border-radius:16px;padding:12px;text-align:center}.miniGameArea.show{display:block}.miniTitle{font-size:22px;font-weight:1000;margin-bottom:8px}.miniText{font-size:16px;font-weight:900;color:#4b3a18;margin-bottom:10px}.tapGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.slotBox{display:flex;justify-content:center;gap:10px;margin:14px 0}.slot{font-size:46px;background:white;border:3px solid #f1cc55;border-radius:16px;min-width:78px;padding:12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}.slot.stopped{background:#fff3c4;border-color:#ffb300;transform:scale(1.04)}.slotPanel{background:#2b1a4a;color:white;border-radius:18px;padding:12px;margin:10px auto;max-width:520px}.reactTarget{background:linear-gradient(135deg,#ff5d7a,#ffd54f)!important;color:white!important;transform:scale(1.05);box-shadow:0 0 22px rgba(255,93,122,.45)}.reactMiss{opacity:.5}.miniGauge{height:12px;background:#eadfff;border-radius:999px;overflow:hidden;margin:10px 0}.miniGaugeBar{height:100%;width:100%;background:linear-gradient(90deg,#43e6ff,#ff5d7a);transition:width .08s linear}.raceBox{font-size:22px;font-weight:1000;background:#eef7ff;border:2px solid #b9e5ff;color:#12385f;border-radius:16px;padding:10px;margin:10px 0}.tapBtn{background:#fff;border:2px solid #f1cc55;border-radius:14px;font-size:28px;padding:10px}.rapidBtn{font-size:32px;background:linear-gradient(135deg,#ff5d7a,#ffd54f);color:white;min-width:220px}.riskBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.shake{animation:shake .25s linear 2}@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
+@media(max-width:800px){.selectArea{gap:8px}#classSelect,#numberSelect{min-width:140px;font-size:18px}.stats{grid-template-columns:1fr 1.1fr 1fr 1fr}.stat{padding:6px}.choices,.result{grid-template-columns:1fr}.chests{grid-template-columns:1fr}.brand{font-size:18px}.pill{font-size:13px;padding:6px 9px}.card{padding:12px}.question{font-size:20px}.choice{min-height:auto;padding:10px 12px}.fbtext{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="brand">情報モラル王決定戦</div><div class="pill" id="status">挑戦準備中</div><div class="pill" id="soundStatus">🔊 音あり</div></div>
+
+  <section id="start" class="screen active">
+    <div class="hero">
+      <h1>情報モラル王<br>決定戦</h1>
+      <div class="sub">クイズに答えて、ランクと称号を上げよう！</div>
+      <div class="notice">・個人チャレンジです。<br>・クラスと出席番号を選んでください。<br>・最後に「終了」と出たら、画面をそのままにして先生の指示を待ちましょう。</div>
+      <div class="selectArea">
+        <select id="classSelect" aria-label="クラス">
+          <option value="">クラスを選択</option>
+          <option>1年1組</option><option>1年2組</option><option>1年3組</option><option>1年4組</option>
+          <option>2年1組</option><option>2年2組</option><option>2年3組</option><option>2年4組</option>
+          <option>3年1組</option><option>3年2組</option><option>3年3組</option><option>3年4組</option>
+          <option>＋組</option><option>6組</option><option>7組</option>
+        </select>
+        <select id="numberSelect" aria-label="出席番号">
+          <option value="">出席番号</option>
+        </select>
+      </div>
+      <button class="primary" onclick="startGame()">スタート</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="stats">
+      <div class="stat"><div class="l">SCORE</div><div class="v" id="score">0</div></div>
+      <div class="stat"><div class="l">現在の順位</div><div class="v" id="rank">--</div><div class="l" id="rankHint">上位を目指せ</div></div>
+      <div class="stat"><div class="l">連続</div><div class="v" id="streak">0</div></div>
+      <div class="stat"><div class="l">称号</div><div class="v" id="title" style="font-size:20px">挑戦者</div></div>
+      <div class="stat"><div class="l">宝石</div><div class="v" id="gems">0</div></div><div class="stat timerStat"><div class="l">残り時間</div><div class="v" id="timer">--</div></div><div class="stat"><div class="l">ミッション</div><div class="v" id="mission">--</div></div>
+    </div>
+    <div class="card">
+      <div id="danger" class="dangerline"></div>
+      <div class="qmeta"><span class="tag" id="qnum"></span><span class="tag" id="cat"></span></div>
+      <div class="meter"><div class="bar" id="bar"></div></div>
+      <div class="question" id="qtext"></div>
+      <div id="choices" class="choices"></div>
+      <div id="fb" class="feedback"><div id="fbtitle" class="fbtitle"></div><div id="fbtext" class="fbtext"></div></div><div id="miniGame" class="miniGameArea"></div>
+      <div class="row"><button id="next" class="primary" style="display:none" onclick="nextQuestion()">次へ</button></div>
+    </div>
+  </section>
+
+  <section id="end" class="screen">
+    <div class="hero">
+      <div class="ending">終了</div>
+      <div class="result">
+        <div class="rcard"><div>最終スコア</div><div class="big" id="fscore">0</div></div>
+        <div class="rcard"><div>到達順位</div><div class="big" id="frank">--</div></div>
+      </div>
+      <h2 id="ftitle">称号：挑戦者</h2>
+      <div class="sub">画面をそのままにして、先生の指示を待ちましょう。</div>
+    </div>
+  </section>
+</div>
+
+<div id="overlay" class="overlay">
+  <div class="modal">
+    <div id="mtitle" class="mtitle"></div>
+    <div id="mtext" class="mtext"></div>
+    <div id="modalButtons" class="row" style="justify-content:center"></div>
+  </div>
+</div>
+<div id="floating" class="floating"></div>
+
+<script>
+const TOTAL=30;
+const questions=[
+{cat:"SNS",q:"SNSで知らない人から「会いたい」とメッセージが来ました。最もよい対応は？",choices:["すぐ会う約束をする","個人情報だけ教える","保護者や先生に相談する","相手に写真を送る"],ans:2,exp:"知らない相手とのやり取りは危険につながることがあります。困ったときは大人に相談することが大切です。"},
+{cat:"個人情報",q:"写真を投稿するとき、特に気を付けるべきものはどれ？",choices:["背景に写った場所や名札","写真の明るさ","文字の大きさ","スタンプの色"],ans:0,exp:"背景や制服、名札などから場所や個人が分かることがあります。"},
+{cat:"パスワード",q:"パスワードの扱いとして正しいものは？",choices:["友達と共有する","誕生日だけにする","複数の種類を使い分ける","メモを机に貼る"],ans:2,exp:"同じパスワードの使い回しは危険です。推測されにくいものを使い分けることが大切です。"},
+{cat:"著作権",q:"ネットで見つけたイラストを自分の作品として提出するのは？",choices:["問題ない","少し変えれば必ずOK","権利の確認が必要","友達なら自由"],ans:2,exp:"ネット上の作品にも著作権があります。使ってよい条件を確認する必要があります。"},
+{cat:"SNS",q:"友達の失敗動画を面白いと思って投稿する前に必要なことは？",choices:["友達の許可を得る","急いで投稿する","名前を隠せば必ずOK","コメントを増やす"],ans:0,exp:"相手が嫌がる可能性があります。投稿前に本人の気持ちや許可を確認しましょう。"},
+{cat:"トラブル",q:"ネット上で悪口を書かれたとき、まず避けたい行動は？",choices:["証拠を残す","信頼できる人に相談する","感情的に言い返す","画面を保存する"],ans:2,exp:"感情的な返信はトラブルを大きくすることがあります。まず記録し、相談しましょう。"},
+{cat:"個人情報",q:"個人情報にあたる可能性が高いものは？",choices:["好きな食べ物","学校名と顔写真","好きな色","今日の天気"],ans:1,exp:"学校名と顔写真が組み合わさると、個人が特定されやすくなります。"},
+{cat:"セキュリティ",q:"怪しいURLが送られてきました。どうする？",choices:["すぐ開く","友達全員に転送する","開かず確認する","個人情報を入力する"],ans:2,exp:"不審なURLは詐欺やウイルスにつながることがあります。開かず確認しましょう。"},
+{cat:"ゲーム",q:"ゲーム内で知らない人に住所を聞かれました。どうする？",choices:["教える","だいたいの場所なら教える","教えない","写真だけ送る"],ans:2,exp:"ゲーム内でも個人情報を教えることは危険です。"},
+{cat:"情報発信",q:"投稿する前に考えるとよいことは？",choices:["今だけ面白ければよい","誰が見ても大丈夫か","バズるかだけ","友達だけなら何でもよい"],ans:1,exp:"投稿は広がったり残ったりします。誰が見ても大丈夫か考えましょう。"},
+{cat:"スマホ利用",q:"夜遅くまで動画を見続けることで起こりやすいことは？",choices:["睡眠不足になる","必ず成績が上がる","目がよくなる","朝すっきり起きられる"],ans:0,exp:"睡眠不足は集中力や体調に影響します。使う時間を考えることが大切です。"},
+{cat:"SNS",q:"友達の写真をグループに送る前に必要なことは？",choices:["本人に確認する","勝手に送る","加工すればよい","名前を消せば必ずよい"],ans:0,exp:"写真には本人の権利や気持ちがあります。送る前に確認しましょう。"},
+{cat:"セキュリティ",q:"ログイン中の端末を友達に貸すときに注意することは？",choices:["そのまま渡す","ログアウトや画面ロックを確認する","パスワードを教える","全部任せる"],ans:1,exp:"ログイン状態のままだと、勝手に操作される危険があります。"},
+{cat:"フェイクニュース",q:"信じてよい情報か確かめる方法としてよいものは？",choices:["タイトルだけ見る","複数の情報源を確認する","拡散数だけで判断する","友達が言っていたら信じる"],ans:1,exp:"複数の情報源や発信元を確認することで、誤情報に気付きやすくなります。"},
+{cat:"SNS",q:"匿名なら何を書いてもよい？",choices:["よい","相手を傷つける投稿はよくない","バレなければよい","短文ならよい"],ans:1,exp:"匿名でも相手を傷つけたり、責任が問われたりすることがあります。"},
+{cat:"課金",q:"ゲーム課金をするときに大切なことは？",choices:["無制限に使う","保護者とルールを決める","友達のカードを使う","後で考える"],ans:1,exp:"お金の使い方は家庭でルールを決め、計画的に使うことが大切です。"},
+{cat:"プライバシー",q:"位置情報を常に公開することの危険は？",choices:["居場所が知られる","充電が増える","画面が明るくなる","友達が必ず増える"],ans:0,exp:"位置情報から行動範囲や自宅付近が知られることがあります。"},
+{cat:"コミュニケーション",q:"文字だけのやり取りで起こりやすいことは？",choices:["必ず気持ちが正確に伝わる","誤解が生じることがある","トラブルは絶対起きない","表情も伝わる"],ans:1,exp:"文字だけでは表情や声の調子が伝わりにくく、誤解が起こることがあります。"},
+{cat:"動画",q:"動画を見続けてしまう仕組みとして近いものは？",choices:["自動再生","画面を暗くする","電源を切る","説明書を読む"],ans:0,exp:"自動再生やおすすめ表示により、次の動画を見続けやすくなることがあります。"},
+{cat:"SNS",q:"『いいね』の数ばかり気にしすぎると起こりやすいことは？",choices:["気持ちが左右される","必ず安全になる","個人情報が消える","睡眠が増える"],ans:0,exp:"数字による評価が気になりすぎると、不安や比較につながることがあります。"},
+{cat:"情報発信",q:"一度投稿した情報について正しいものは？",choices:["必ず完全に消せる","保存や拡散されることがある","先生だけが見られる","時間がたてば消える"],ans:1,exp:"投稿はスクリーンショットや共有で残ることがあります。"},
+{cat:"セキュリティ",q:"二段階認証の役割は？",choices:["ログインの安全性を高める","パスワードを短くする","端末を重くする","SNS投稿を増やす"],ans:0,exp:"二段階認証は、パスワードだけでなく別の確認を加えて安全性を高めます。"},
+{cat:"SNS",q:"友達から『秘密だから拡散して』と言われた情報は？",choices:["すぐ拡散する","内容や相手の気持ちを考える","面白ければ広める","匿名で出す"],ans:1,exp:"秘密や噂は人を傷つけることがあります。広める前に立ち止まりましょう。"},
+{cat:"ネット利用",q:"授業前に動画を見ていて切り替えにくくなる理由として考えられるものは？",choices:["続きが気になる","鉛筆が短い","椅子が重い","画面が小さい"],ans:0,exp:"続きが気になる、通知が気になるなどが切り替えを妨げることがあります。"},
+{cat:"セキュリティ",q:"無料プレゼントをうたうサイトで個人情報入力を求められたら？",choices:["すぐ入力する","安全か確認する","友達の情報を入力する","何度も応募する"],ans:1,exp:"個人情報を集めるための偽サイトの可能性があります。"},
+{cat:"SNS",q:"グループチャットで一人を外して話を進めると？",choices:["相手を傷つける可能性がある","必ず仲良くなる","問題はない","秘密ならよい"],ans:0,exp:"仲間外れや誤解につながることがあります。相手の気持ちを考えましょう。"},
+{cat:"情報判断",q:"画像や動画は必ず本物と言える？",choices:["言える","加工や生成の可能性がある","有名人なら本物","短い動画なら本物"],ans:1,exp:"画像や動画も加工や生成ができます。発信元や根拠を確認しましょう。"},
+{cat:"スマホ利用",q:"ネット利用と上手に付き合うために大切なことは？",choices:["自分が止まりにくい場面を知る","何も考えない","ずっと使う","全部友達に決めてもらう"],ans:0,exp:"自分が何に引きつけられやすいかを知ることが、切り替えの第一歩です。"},
+{cat:"トラブル",q:"困った投稿やメッセージを受け取ったときに大切なことは？",choices:["一人で抱え込む","証拠を残して相談する","全部消して忘れる","相手を攻撃する"],ans:1,exp:"一人で抱え込まず、記録を残して信頼できる人に相談しましょう。"},
+{cat:"まとめ",q:"ネットサービスには、人を引きつける工夫がある。私たちに大切なのは？",choices:["仕組みを知って使い方を考える","何も考えず使う","全部禁止するだけ","点数だけを見る"],ans:0,exp:"便利さを生かしながら、自分が引きつけられやすい仕組みを知って使い方を考えることが大切です。"}
+];
+const titleList=[{s:0,n:"挑戦者"},{s:60,n:"見習い"},{s:130,n:"ハンター"},{s:210,n:"安全チェック隊"},{s:310,n:"判断マスター"},{s:450,n:"情報モラル王"}];
+let st={name:"",i:0,score:0,rank:96,streak:0,gems:0,seed:Math.floor(Math.random()*999999),qs:[],answered:false,multi:1,rare:false,shield:false,risk:false,lockedTitle:false,time:18,timerId:null,miniActive:false,taps:0,missionStart:-1,missionNeed:2,missionOk:0,missionActive:false,lastRank:96,boss:false,shieldCount:0};
+
+let audioCtx=null;
+let soundEnabled=true;
+function initAudio(){
+  if(!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx = new AC();
+  }
+  if(audioCtx && audioCtx.state==="suspended") audioCtx.resume();
+}
+function tone(freq, start, dur, type="sine", gain=0.08){
+  if(!audioCtx || !soundEnabled) return;
+  const osc=audioCtx.createOscillator();
+  const g=audioCtx.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime+start);
+  g.gain.setValueAtTime(0.0001, audioCtx.currentTime+start);
+  g.gain.exponentialRampToValueAtTime(gain, audioCtx.currentTime+start+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+start+dur);
+  osc.connect(g).connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime+start);
+  osc.stop(audioCtx.currentTime+start+dur+0.03);
+}
+function noise(start, dur, gain=0.05){
+  if(!audioCtx || !soundEnabled) return;
+  const bufferSize=audioCtx.sampleRate*dur;
+  const buffer=audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++) data[i]=(Math.random()*2-1)*0.5;
+  const src=audioCtx.createBufferSource();
+  const g=audioCtx.createGain();
+  src.buffer=buffer;
+  g.gain.setValueAtTime(gain, audioCtx.currentTime+start);
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+start+dur);
+  src.connect(g).connect(audioCtx.destination);
+  src.start(audioCtx.currentTime+start);
+  src.stop(audioCtx.currentTime+start+dur);
+}
+function playSound(name){
+  initAudio();
+  if(!audioCtx || !soundEnabled) return;
+  const now=audioCtx.currentTime;
+  if(name==="notify"){
+    tone(880,0,0.10,"sine",0.07); tone(1320,0.12,0.12,"sine",0.06);
+  }else if(name==="correct"){
+    tone(660,0,0.10,"triangle",0.07); tone(880,0.10,0.14,"triangle",0.08); tone(1320,0.24,0.16,"triangle",0.06);
+  }else if(name==="wrong"){
+    tone(220,0,0.18,"sawtooth",0.08); tone(160,0.16,0.25,"sawtooth",0.07);
+  }else if(name==="rank"){
+    tone(523,0,0.10,"square",0.055); tone(659,0.10,0.10,"square",0.055); tone(784,0.20,0.16,"square",0.065);
+  }else if(name==="rare"){
+    tone(784,0,0.10,"triangle",0.06); tone(1046,0.11,0.10,"triangle",0.06); tone(1568,0.22,0.26,"triangle",0.07);
+  }else if(name==="chest"){
+    tone(600,0,0.08,"sine",0.05); tone(900,0.08,0.08,"sine",0.05); tone(1200,0.16,0.12,"sine",0.06); noise(0.05,0.18,0.025);
+  }else if(name==="warning"){
+    tone(740,0,0.07,"square",0.055); tone(740,0.18,0.07,"square",0.055);
+  }else if(name==="tick"){
+    tone(980,0,0.045,"square",0.045);
+  }else if(name==="timeup"){
+    tone(180,0,0.22,"sawtooth",0.08); tone(120,0.20,0.30,"sawtooth",0.07);
+  }else if(name==="finish"){
+    tone(523,0,0.12,"triangle",0.06); tone(659,0.13,0.12,"triangle",0.06); tone(784,0.26,0.12,"triangle",0.06); tone(1046,0.39,0.35,"triangle",0.07);
+  }else if(name==="tap"){
+    tone(700,0,0.035,"square",0.035);
+  }
+}
+document.addEventListener("click", initAudio, {once:false});
+
+function rnd(){st.seed=(st.seed*9301+49297)%233280;return st.seed/233280}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function $(id){return document.getElementById(id)}
+function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
+function startGame(){
+ const cls=$("classSelect").value;
+ const num=$("numberSelect").value;
+ if(!cls || !num){
+   showModal("確認","クラスと出席番号を選んでください。",[{text:"OK",cls:"primary",fn:hideModal}]);
+   return;
+ }
+ initAudio();
+ playSound("notify");
+ st.name=cls+" "+num+"番";
+ st.qs=shuffle(questions).slice(0,TOTAL);
+ st.rank=70+Math.floor(rnd()*45);st.lastRank=st.rank;
+ $("status").textContent=st.name+" 挑戦中";
+ screen("quiz");
+ showModal("参加完了","最初の3問はウォーミングアップです。<br>高ランクを目指しましょう。",[{text:"挑戦する",cls:"primary",fn:()=>{hideModal();render()}}])
+}
+function titleName(){let n=titleList[0].n;for(const t of titleList){if(st.score>=t.s)n=t.n}return n}
+function startTimer(seconds){
+ clearInterval(st.timerId);
+ st.time=seconds;
+ $("timer").textContent=st.time;
+ $("timer").style.color = st.time<=5 ? "#e33a55" : "#d97900";
+ st.timerId=setInterval(()=>{
+   if(st.answered || st.miniActive){return;}
+   st.time--;
+   $("timer").textContent=st.time;
+   $("timer").style.color = st.time<=5 ? "#e33a55" : "#d97900";
+   if(st.time<=5){ document.body.classList.add("shake"); playSound("tick"); } else document.body.classList.remove("shake");
+   if(st.time<=0){
+     clearInterval(st.timerId);
+     timeUp();
+   }
+ },1000);
+}
+function stopTimer(){clearInterval(st.timerId);document.body.classList.remove("shake");}
+function timeUp(){
+ if(st.answered) return;
+ playSound("timeup");
+ st.answered=true;
+ st.streak=0;
+ st.score=Math.max(0, st.score-5);
+ st.rank += 2;
+ document.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true; const q=st.qs[st.i]; if(i===q.ans)b.classList.add("correct");});
+ $("fbtitle").textContent="時間切れ";
+ $("fbtext").textContent="迷っている間に時間が過ぎました。スピードが必要な場面もあります。";
+ $("fb").classList.add("show");
+ updateStats();
+ mini("時間切れペナルティ -5pt");
+ $("next").textContent = (st.i >= TOTAL-1) ? "結果へ" : "次の問題へ";
+ $("next").style.display="inline-block";
+ setTimeout(()=>{$("next").scrollIntoView({behavior:"smooth",block:"center"});},120);
+}
+function render(){st.answered=false;st.miniActive=false;$("miniGame").classList.remove("show");$("miniGame").innerHTML="";const q=st.qs[st.i];
+st.boss = ((st.i+1)===10 || (st.i+1)===20 || (st.i+1)===30);
+document.querySelector(".card").classList.toggle("bossMode", st.boss);
+$("qnum").innerHTML=`第${st.i+1}問 / ${TOTAL}問` + (st.boss ? `<span class="speedBadge">BOSS</span>` : ``);
+$("cat").textContent=q.cat;
+$("bar").style.width=`${(st.i/TOTAL)*100}%`;
+$("qtext").innerHTML = q.q + `<span class="speedBadge">早押しボーナスあり</span>`;
+updateStats();$("fb").classList.remove("show");$("next").style.display="none";$("danger").classList.remove("show");
+if(st.risk){$("danger").innerHTML="⚠ 称号防衛ミッション：次を間違えると称号ゲージが下がります";$("danger").classList.add("show")}
+const box=$("choices");box.innerHTML="";q.choices.forEach((c,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=["A","B","C","D"][i]+"　"+c;b.onclick=()=>answer(i);box.appendChild(b)});
+startTimer(timerSeconds());
+preHook();
+}
+function timerSeconds(){
+ let s=18;
+ if(st.i>=10) s=16;
+ if(st.i>=20) s=14;
+ if(st.boss) s=20;
+ if(st.multi>=2 || st.rare) s+=3;
+ return s;
+}
+function preHook(){
+let n=st.i+1;
+if(n===4)showModal("🔥連続記録スタート","ここから連続正解が記録されます。<br>記録が伸びるほどボーナスが増えます。",[{text:"続ける",cls:"primary",fn:hideModal}]);
+if(n===6){st.multi=2;showModal("⏱今だけ2倍","次の1問だけポイント2倍。<br>逃すと通常ポイントに戻ります。",[{text:"今すぐ挑戦",cls:"red",fn:hideModal}])}
+if(n===7)startMission();
+if(n===5)reactionGame();
+if(n===8)slotGame();
+if(n===10){st.risk=true;showModal("👑BOSS問題","正解で+50pt。<br>失敗すると連続記録がリセットされます。",[{text:"ボスに挑む",cls:"red",fn:hideModal}])}
+if(n===11)reactionGame();
+if(n===12)riskChoice();
+if(n===13){st.rare=true;showModal("💎レア称号チャンス","次の問題に正解すると、宝石+2。<br>レア称号に近づきます。",[{text:"挑戦する",cls:"primary",fn:hideModal}])}
+if(n===16)mini("あと1問でTOP30圏内に近づきます");
+if(n===15)reactionGame();
+if(n===17)slotGame();
+if(n===18){st.multi=3;showModal("🚨緊急ミッション","次の1問は3倍。<br>一気に順位を上げるチャンスです。",[{text:"やる",cls:"red",fn:hideModal}])}
+if(n===19)slotGame();
+if(n===21)reactionGame();
+if(n===22)reactionGame();
+if(n===23)slotGame();
+if(n===14)tapGame();
+if(n===24){st.risk=true;showModal("🔥連続記録を守れ","次で失敗すると連続記録がリセットされます。",[{text:"守りたい",cls:"primary",fn:hideModal}])}
+if(n===25)startMission();
+if(n===26)doubleOrNothing();
+if(n===28)slotGame();
+if(n===29)reactionGame();
+if(n===27){st.multi=2;st.rare=true;showModal("🏆最終レアチャンス","残りわずか。次の正解で特別ボーナス。",[{text:"最後まで挑戦",cls:"red",fn:hideModal}])}
+}
+function answer(idx){if(st.answered)return;stopTimer();st.answered=true;let q=st.qs[st.i], ok=idx===q.ans;document.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;if(i===q.ans)b.classList.add("correct");if(i===idx&&!ok)b.classList.add("wrong")});
+let before=st.score, gain=0;
+playSound(ok?"correct":"wrong");
+if(ok){
+  gain=10*st.multi;
+  if(st.time>=12) gain+=12;
+  else if(st.time>=8) gain+=7;
+  else if(st.time>=4) gain+=3;
+  if(st.boss) gain+=50;
+  if(st.rare){gain+=12;st.gems+=2}
+  st.streak++;
+  if(st.streak>=3)gain+=5;
+  if(st.streak>=5)gain+=10;
+  if(st.missionActive){st.missionOk++;}
+  st.rank=Math.max(1,st.rank-(3+Math.floor(rnd()*7)+Math.floor(st.streak/2)+(st.boss?10:0)));
+}else{
+  if(st.risk&&!st.shield){
+    if(st.shieldCount>0){st.shieldCount--;mini("シールドで連続記録を保護しました");}
+    else{st.score=Math.max(0,st.score-8);mini("称号ゲージが少し下がりました");st.streak=0;}
+  }else{
+    if(st.shieldCount>0){st.shieldCount--;mini("シールドで失敗を1回防ぎました");}
+    else st.streak=0;
+  }
+  st.rank+=Math.floor(rnd()*3);
+}
+st.score+=gain;
+let speedMsg="";
+if(ok){
+  if(st.time>=12) speedMsg="　早押し大成功！";
+  else if(st.time>=8) speedMsg="　早押し成功！";
+  if(st.boss) speedMsg+="　BOSS撃破！";
+}
+$("fbtitle").textContent=ok?`正解！ +${gain}pt${speedMsg}`:"不正解";
+$("fbtext").textContent=q.exp;$("fb").classList.add("show");updateStats();
+afterHook(ok,gain,before);
+st.multi=1;st.rare=false;st.risk=false;st.shield=false;$("next").textContent = (st.i >= TOTAL-1) ? "結果へ" : "次の問題へ";
+$("next").style.display="inline-block";
+setTimeout(()=>{$("next").scrollIntoView({behavior:"smooth",block:"center"});},120);
+}
+function afterHook(ok,gain,before){
+let ev=[];
+if(ok&&st.streak===3)ev.push(["🎉3連続達成","連続正解ボーナスが開放されました。"]);
+if(ok&&st.streak===5)ev.push(["🔥5連続達成","失いたくない記録になってきました。追加ボーナス！"]);
+if(before<60&&st.score>=60)ev.push(["称号獲得","新しい称号「見習い」を獲得しました。"]);
+if(before<130&&st.score>=130)ev.push(["称号獲得","新しい称号「ハンター」を獲得しました。"]);
+if(ok && rnd()<.28){let b=3+Math.floor(rnd()*10);st.score+=b;ev.push(["🎁予想外ボーナス",`ランダムボーナス +${b}pt`])}
+if(ok && rnd()<.34)ev.push(["ランキング更新",`到達順位が ${st.rank}位 になりました。あと少しで上位圏です。`]);
+if(!ok && rnd()<.65)ev.push(["復活チャンス","次に正解すると取り返しボーナスが出るかもしれません。"]);
+if(rnd()<.25)mini(["あと少しでランクアップ","上位との差が縮まりました","宝石が集まると特別称号に近づきます","次の1問が大事です"][Math.floor(rnd()*4)]);
+if(st.missionActive && st.i - st.missionStart >= 2){
+  if(st.missionOk >= st.missionNeed){
+    st.score += 30;
+    ev.unshift(["🎯ミッション達成","3問中2問正解！ ミッションボーナス +30pt"]);
+    confetti();
+  }else{
+    ev.unshift(["ミッション終了","惜しくも達成ならず。次のチャンスを待とう。"]);
+  }
+  st.missionActive=false;
+  updateStats();
+}
+if(st.lastRank - st.rank >= 5){
+  ev.unshift(["🏃順位アップ","<div class='raceBox'>"+st.lastRank+"位 → "+st.rank+"位<br>一気に "+(st.lastRank-st.rank)+" 位アップ！</div>"]);
+}
+st.lastRank=st.rank;
+if(ev.length)showModal(ev[0][0],ev[0][1],[{text:"OK",cls:"primary",fn:hideModal}]);
+if(ok&&(st.streak===3||st.streak===5||gain>=30))confetti();
+updateStats();
+}
+function updateStats(){
+$("score").textContent=st.score;
+$("rank").textContent=st.rank+"位";
+let hint="上位を目指せ";
+if(st.rank<=10) hint="TOP10圏内";
+else if(st.rank<=30) hint="TOP30圏内";
+else if(st.rank<=50) hint="TOP50圏内";
+else hint="あと少しで上昇";
+$("rankHint").textContent=hint;
+$("streak").textContent=st.streak;
+$("title").textContent=titleName();
+$("gems").textContent=st.gems;
+if(st.missionActive){
+  $("mission").textContent=st.missionOk+"/"+st.missionNeed;
+}else{
+  $("mission").textContent="--";
+}
+}
+function nextQuestion(){
+ st.i++;
+ if(st.i>=TOTAL){endGame();return;}
+ render();
+ if(st.i>0 && st.i%3===0){
+   setTimeout(()=>rankNotice(),1600);
+ }
+}
+function rankNotice(){
+ let msg="現在の順位は <b>"+st.rank+"位</b> です。";
+ if(st.rank<=10) msg+="<br>TOP10圏内！このまま守り切ろう。";
+ else if(st.rank<=30) msg+="<br>TOP30圏内。あと少しで上位が見えてきました。";
+ else if(st.rank<=50) msg+="<br>TOP50圏内。次の3問でさらに上を狙えます。";
+ else msg+="<br>まだまだ上がれます。次の3問がチャンスです。";
+ showModal("📣順位速報",msg,[{text:"次の3問へ",cls:"primary",fn:hideModal}]);
+}
+function endGame(){playSound("finish");$("fscore").textContent=st.score;$("frank").textContent=st.rank+"位";$("ftitle").textContent="称号："+titleName();$("status").textContent="終了";screen("end");confetti()}
+function showModal(t,txt,buttons){
+ if(t.includes("順位")) playSound("rank");
+ else if(t.includes("宝箱")) playSound("chest");
+ else if(t.includes("レア") || t.includes("称号") || t.includes("TOP")) playSound("rare");
+ else if(t.includes("危機") || t.includes("防衛") || t.includes("緊急") || t.includes("時間")) playSound("warning");
+ else if(t.includes("終了")) playSound("finish");
+ else playSound("notify");
+ $("mtitle").innerHTML=t;$("mtext").innerHTML=txt;let mb=$("modalButtons");mb.innerHTML="";buttons.forEach(x=>{let b=document.createElement("button");b.className=x.cls||"primary";b.textContent=x.text;b.onclick=x.fn;mb.appendChild(b)});$("overlay").classList.add("show")}
+function hideModal(){$("overlay").classList.remove("show")}
+function startMission(){
+ st.missionActive=true;
+ st.missionStart=st.i;
+ st.missionOk=0;
+ st.missionNeed=2;
+ updateStats();
+ showModal("🎯3問ミッション","ここから3問中2問正解で+30pt。<br>達成できるかな？",[{text:"ミッション開始",cls:"primary",fn:hideModal}]);
+}
+function slotGame(){
+ showMini("🎰ラッキースロット","STOPを3回押して絵柄を止めよう。そろうと大ボーナス！",`<div class="slotPanel"><div class="slotBox"><div class="slot" id="slot1">?</div><div class="slot" id="slot2">?</div><div class="slot" id="slot3">?</div></div></div><button class="red" id="slotStop">STOP 1</button><div class="miniText" id="slotInfo">タイミングよく止めよう</div>`);
+ let icons=["⭐","💎","🔥","🎁","⚡","🏆"];
+ let stopped=[false,false,false];
+ let vals=["?","?","?"];
+ let stopIndex=0;
+ const ids=["slot1","slot2","slot3"];
+ let spin=setInterval(()=>{
+   for(let i=0;i<3;i++){
+     if(!stopped[i]){
+       vals[i]=icons[Math.floor(rnd()*icons.length)];
+       $(ids[i]).textContent=vals[i];
+     }
+   }
+ },80);
+ $("slotStop").onclick=()=>{
+   playSound("tap");
+   if(stopIndex>=3) return;
+   stopped[stopIndex]=true;
+   $(ids[stopIndex]).classList.add("stopped");
+   stopIndex++;
+   if(stopIndex<3){
+     $("slotStop").textContent="STOP "+(stopIndex+1);
+     $("slotInfo").textContent=(3-stopIndex)+"つ残っています";
+   }else{
+     clearInterval(spin);
+     $("slotStop").disabled=true;
+     let bonus=8;
+     let msg="参加ボーナス";
+     if(vals[0]===vals[1] && vals[1]===vals[2]){
+       bonus=50; msg="大当たり！3つそろった！"; playSound("rare"); confetti();
+     }else if(vals[0]===vals[1] || vals[1]===vals[2] || vals[0]===vals[2]){
+       bonus=24; msg="2つそろった！"; playSound("chest"); confetti();
+     }else{
+       playSound("notify");
+     }
+     $("slotInfo").textContent=msg+"　+"+bonus+"pt";
+     setTimeout(()=>finishMini(msg,bonus),900);
+   }
+ };
+}
+function showMini(title,text,inner){
+ playSound(title.includes("スロット")?"chest":"notify");
+ st.miniActive=true; stopTimer();
+ const box=$("miniGame");
+ box.innerHTML=`<div class="miniTitle">${title}</div><div class="miniText">${text}</div>${inner}`;
+ box.classList.add("show");
+ setTimeout(()=>{box.scrollIntoView({behavior:"smooth",block:"center"});},80);
+}
+function finishMini(msg, bonus=0){
+ if(bonus){st.score+=bonus; updateStats(); mini(msg+" +"+bonus+"pt");}
+ $("miniGame").classList.remove("show");
+ $("miniGame").innerHTML="";
+ st.miniActive=false;
+ startTimer(timerSeconds());
+}
+function tapGame(){
+ showMini("⚡連打ボーナス","5秒以内に10回タップできたら+15pt。",`<button class="rapidBtn" id="rapid">0 / 10</button>`);
+ let count=0; let done=false;
+ const btn=$("rapid");
+ let t=setTimeout(()=>{ if(count<10) finishMini("連打失敗",0); },5000);
+ btn.onclick=()=>{playSound("tap");count++; btn.textContent=count+" / 10"; if(count>=10){clearTimeout(t); playSound("rare"); finishMini("連打成功",15); confetti();}};
+}
+function reactionGame(){
+ showMini("🎯反射チャレンジ","光ったボタンをすばやく選べ！ 3回成功で+20pt。",`<div class="miniGauge"><div class="miniGaugeBar" id="reactBar"></div></div><div class="tapGrid" id="reactGrid"></div><div class="miniText" id="reactInfo">成功 0 / 3</div>`);
+ let success=0, round=0, active=true, time=100;
+ const grid=$("reactGrid");
+ function drawRound(){
+   if(!active) return;
+   round++;
+   grid.innerHTML="";
+   const hit=Math.floor(rnd()*8);
+   $("reactInfo").textContent=`成功 ${success} / 3　ラウンド ${round} / 5`;
+   for(let i=0;i<8;i++){
+     const b=document.createElement("button");
+     b.className="tapBtn"+(i===hit?" reactTarget":"");
+     b.textContent=i===hit?"✨":"●";
+     b.onclick=()=>{
+       if(!active) return;
+       if(i===hit){
+         playSound("correct");
+         success++;
+         b.textContent="OK";
+       }else{
+         playSound("wrong");
+         b.classList.add("reactMiss");
+       }
+       if(success>=3){
+         active=false;
+         finishMini("反射チャレンジ成功",20);
+         confetti();
+       }else if(round>=5){
+         active=false;
+         finishMini("反射チャレンジ終了", success>=2?8:0);
+       }else{
+         setTimeout(drawRound,350);
+       }
+     };
+     grid.appendChild(b);
+   }
+ }
+ const timer=setInterval(()=>{
+   if(!active){clearInterval(timer);return;}
+   time-=2;
+   if($("reactBar")) $("reactBar").style.width=Math.max(0,time)+"%";
+   if(time<=0){
+     active=false;
+     clearInterval(timer);
+     finishMini("時間切れ", success>=2?8:0);
+   }
+ },100);
+ drawRound();
+}
+function riskChoice(){
+ showMini("⚖どちらを選ぶ？","安全に+5ptか、運試しで最大+25pt。",`<div class="riskBtns"><button class="primary" id="safe">安全に+5</button><button class="red" id="riskbtn">運試し</button></div>`);
+ $("safe").onclick=()=>finishMini("安全ボーナス",5);
+ $("riskbtn").onclick=()=>{let ok=rnd()<.55; playSound(ok?"rare":"wrong"); if(ok){finishMini("大成功",25); confetti();}else{st.score=Math.max(0,st.score-8);updateStats();finishMini("失敗 -8pt",0);}};
+}
+function doubleOrNothing(){
+ showMini("🔥最後の誘惑","今の連続記録を守る？ それとも勝負する？",`<div class="riskBtns"><button class="primary" id="keep">守る</button><button class="red" id="go">勝負する</button></div>`);
+ $("keep").onclick=()=>{st.shield=true;st.shieldCount++;finishMini("シールド獲得",0);mini("次の失敗ペナルティを軽くします");};
+ $("go").onclick=()=>{st.multi=3;finishMini("次の問題3倍",0);};
+}
+function chestEvent(){showModal("🎁宝箱チャンス","好きな宝箱を1つ選んでください。",[]);let mb=$("modalButtons");mb.className="chests";["🎁","🎁","🎁"].forEach((icon,i)=>{let b=document.createElement("button");b.className="chest";b.textContent=icon;b.onclick=()=>{playSound("chest");let r=rnd();let msg="";if(r<.45){st.score+=8;msg="+8pt 獲得！"}else if(r<.8){st.score+=18;msg="大当たり +18pt！"}else{st.gems+=1;msg="宝石+1 獲得！"}updateStats();mb.className="row";showModal("宝箱オープン",msg,[{text:"次へ",cls:"primary",fn:hideModal}]);confetti()};mb.appendChild(b)})}
+function mini(text){playSound("notify");let d=document.createElement("div");d.className="mini";d.textContent=text;$("floating").appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transform="translateX(20px)"},3000);setTimeout(()=>d.remove(),3700)}
+function confetti(){for(let i=0;i<42;i++){let c=document.createElement("div");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=["#ffd54f","#43e6ff","#ff5d7a","#45e68a","#fff"][Math.floor(Math.random()*5)];c.style.animationDelay=(Math.random()*0.45)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2300)}}
+$("soundStatus").onclick=()=>{
+ soundEnabled=!soundEnabled;
+ $("soundStatus").textContent=soundEnabled?"🔊 音あり":"🔇 音なし";
+ initAudio();
+};
+function setupNumbers(){
+ const sel=$("numberSelect");
+ for(let i=1;i<=40;i++){
+   const op=document.createElement("option");
+   op.value=String(i);
+   op.textContent=i+"番";
+   sel.appendChild(op);
+ }
+}
+setupNumbers();
+
+document.addEventListener("keydown",e=>{if(e.key==="Enter"){if($("start").classList.contains("active"))startGame();else if($("next").style.display!="none")nextQuestion()}});
+</script>
+</body>
+</html>
